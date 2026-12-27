@@ -1,0 +1,31 @@
+name: Publish Japan VPN Gate provider
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */4 * * *'
+  push:
+    paths:
+      - '.github/workflows/refresh.yml'
+permissions:
+  contents: write
+concurrency:
+  group: jp-provider-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: python3 -m unittest discover -v
+      - name: Generate public Japan-only provider
+        run: python3 publish_jp.py
+      - name: Publish generated provider atomically
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- jp-provider.yaml status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh public JP provider"
+          git push
