@@ -1,6 +1,6 @@
 {
   "country": "JP",
   "count": 7,
-  "updated_utc": "2026-12-27T04:02:27.510562+00:00",
+  "updated_utc": "2026-12-27T11:11:04.647648+00:00",
   "classification": "IPQuery country=JP, is_datacenter=false, is_proxy=false; public relay; not proof of residential ownership or end-to-end liveness"
 }
