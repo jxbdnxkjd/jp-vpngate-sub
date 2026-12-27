@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - '.github/workflows/refresh.yml'
+      - 'publish_jp.py'
+      - 'test_publish.py'
+      - 'build_clash.py'
 permissions:
   contents: write
 concurrency:
