@@ -1,0 +1,48 @@
+# Save a local copy. Edit ONLY the REPLACE_WITH_YOUR_OWN_AIRPORT_SUBSCRIPTION_URL
+# placeholder locally. Never upload or share this edited file.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+proxy-providers:
+  my-private-front:
+    type: http
+    url: "REPLACE_WITH_YOUR_OWN_AIRPORT_SUBSCRIPTION_URL"
+    path: ./proxy_providers/private-front.yaml
+    interval: 3600
+    exclude-type: "direct|reject|dns"
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 180
+  japan-public:
+    type: http
+    url: "https://raw.githubusercontent.com/jxbdnxkjd/jp-vpngate-sub/main/jp-provider.yaml"
+    path: ./proxy_providers/japan-public.yaml
+    interval: 3600
+    override:
+      dialer-proxy: "前置"
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 180
+
+proxy-groups:
+  - name: "前置"
+    type: select
+    use: [my-private-front]
+  - name: "日本自动"
+    type: url-test
+    use: [japan-public]
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 80
+  - name: "日本家宽"
+    type: select
+    proxies: ["日本自动", REJECT]
+    use: [japan-public]
+
+rules:
+  - MATCH,日本家宽
